@@ -1,0 +1,12 @@
+{{ define "main" }}
+<article>
+  <h1>{{ .Title }}</h1>
+  <p class="meta">
+    {{ if not .Date.IsZero }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>{{ end }}
+    {{ with .Params.tags }}<span class="tags">{{ range . }}[{{ . }}] {{ end }}</span>{{ end }}
+    {{ with .Params.status }}<span class="status">STATUS: {{ . }}</span>{{ end }}
+    {{ with .Params.repo }}<span class="repo"><a href="{{ . }}">REPO</a></span>{{ end }}
+  </p>
+  {{ .Content }}
+</article>
+{{ end }}
