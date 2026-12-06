@@ -1,0 +1,38 @@
+{{ define "main" }}
+{{ with .Content }}
+<section class="brief">
+  {{ . }}
+</section>
+{{ end }}
+
+{{ $posts := where site.RegularPages "Type" "posts" }}
+{{ with $posts }}
+<section>
+  <h2 class="label">Letzte Eintraege</h2>
+  {{ range first 5 . }}
+  <article class="log-entry">
+    <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+    <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+    {{ with .Params.tags }}<span class="tags">{{ range . }}[{{ . }}] {{ end }}</span>{{ end }}
+  </article>
+  {{ end }}
+  {{ if gt (len $posts) 5 }}
+  <p class="more"><a href="{{ "posts/" | relURL }}">Alle Eintraege</a></p>
+  {{ end }}
+</section>
+{{ end }}
+
+{{ $projects := where site.RegularPages "Type" "projekte" }}
+{{ with $projects }}
+<section>
+  <h2 class="label">Projekte</h2>
+  {{ range . }}
+  <article class="device">
+    <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+    {{ with .Description }}<p>{{ . }}</p>{{ end }}
+    {{ with .Params.status }}<span class="status">STATUS: {{ . }}</span>{{ end }}
+  </article>
+  {{ end }}
+</section>
+{{ end }}
+{{ end }}
