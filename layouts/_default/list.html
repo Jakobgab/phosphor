@@ -1,0 +1,11 @@
+{{ define "main" }}
+<h1>{{ .Title }}</h1>
+{{ with .Content }}{{ . }}{{ end }}
+{{ range .Pages.ByDate.Reverse }}
+<article class="log-entry">
+  <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+  <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+  {{ with .Params.tags }}<span class="tags">{{ range . }}[{{ . }}] {{ end }}</span>{{ end }}
+</article>
+{{ end }}
+{{ end }}
