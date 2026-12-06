@@ -1,0 +1,198 @@
+/* PHOSPHOR Rev A - handgebautes Hugo-Theme
+   Farbparadigma: Loetlack-Dunkel + Phosphor-Amber + Kupfer */
+
+:root {
+  --bg: #0e1512;
+  --bg-raised: #141d19;
+  --ink: #e9e2d2;
+  --ink-dim: #97907e;
+  --line: #2c3731;
+  --amber: #ffb000;
+  --amber-visited: #d19600;
+  --copper: #c98a5b;
+  --mono: ui-monospace, "Cascadia Mono", Consolas, "Courier New", monospace;
+  --serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+  --measure: 44rem;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background-color: var(--bg);
+  background-image: radial-gradient(var(--line) 1px, transparent 1px);
+  background-size: 26px 26px;
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  line-height: 1.7;
+}
+
+::selection { background: var(--amber); color: var(--bg); }
+
+.sheet {
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* ---- Masthead: Frontpanel mit Doppellinie ---- */
+.masthead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  padding: 1.4rem 0 0.9rem;
+  border-bottom: 3px double var(--ink);
+  margin-bottom: 3rem;
+}
+
+.masthead-title {
+  font-family: var(--mono);
+  font-weight: 700;
+  font-size: 1.02rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.masthead-nav a {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+  text-decoration: none;
+  margin-left: 1.1rem;
+}
+
+.masthead-nav a:hover { color: var(--amber); }
+
+/* ---- Beschriftungen ---- */
+.label {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--copper);
+  margin: 3rem 0 0.8rem;
+}
+
+h1, h2, h3, h4 { font-weight: 700; line-height: 1.3; }
+h1 { font-size: 1.7rem; margin: 0 0 0.4rem; }
+h2 { font-size: 1.3rem; margin: 2.6rem 0 0.8rem; padding-bottom: 0.25rem; border-bottom: 1px solid var(--line); }
+h3 { font-size: 1.12rem; margin: 2rem 0 0.5rem; }
+h4 { font-size: 1rem; margin: 1.6rem 0 0.4rem; }
+
+p { margin: 0 0 1.1rem; }
+
+a { color: var(--amber); text-decoration: none; }
+a:visited { color: var(--amber-visited); }
+a:hover { text-decoration: underline; }
+a:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+
+/* ---- Meta-Zeile ---- */
+.meta {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--ink-dim);
+  margin: 0 0 2.4rem;
+}
+
+.meta time { margin-right: 0.4rem; }
+.meta .tags, .log-entry .tags { color: var(--copper); white-space: nowrap; }
+.meta .status { color: var(--copper); margin-left: 0.6rem; }
+.meta .repo { margin-left: 0.6rem; }
+.meta .repo a { color: var(--copper); }
+
+/* ---- Log-Liste (Posts) ---- */
+.log-entry {
+  display: flex;
+  align-items: baseline;
+  gap: 1.1rem;
+  padding: 0.62rem 0.15rem;
+  border-bottom: 1px dotted var(--line);
+}
+
+.log-entry time {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--ink-dim);
+  flex-shrink: 0;
+}
+
+.log-entry a { color: var(--ink); font-weight: 600; }
+.log-entry a:hover { color: var(--amber); text-decoration: none; }
+.log-entry .tags { margin-left: auto; font-family: var(--mono); font-size: 0.72rem; }
+
+.more { font-family: var(--mono); font-size: 0.8rem; margin-top: 1rem; }
+
+/* ---- Geraete-Eintraege (Projekte) ---- */
+.device {
+  padding: 0.85rem 0.15rem;
+  border-bottom: 1px dotted var(--line);
+}
+
+.device h3 { margin: 0; font-size: 1.08rem; }
+.device h3 a { color: var(--ink); }
+.device h3 a:hover { color: var(--amber); text-decoration: none; }
+.device p { margin: 0.2rem 0 0.3rem; color: var(--ink-dim); font-size: 0.95rem; }
+.device .status { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.1em; color: var(--copper); }
+
+/* ---- Inhalt ---- */
+.brief { margin-bottom: 1rem; }
+
+img { max-width: 100%; height: auto; display: block; margin: 1.6rem auto; border: 1px solid var(--line); }
+
+blockquote { margin: 1.6rem 0; padding: 0.2rem 1.1rem; border-left: 3px solid var(--amber); color: var(--ink-dim); }
+
+code { font-family: var(--mono); font-size: 0.88em; background: var(--bg-raised); border: 1px solid var(--line); padding: 0.05em 0.35em; }
+
+pre {
+  overflow-x: auto;
+  padding: 1rem 1.1rem;
+  background: var(--bg-raised);
+  border: 1px solid var(--line);
+  line-height: 1.5;
+}
+
+pre code { background: none; border: none; padding: 0; font-size: 0.84rem; }
+
+hr { border: none; border-top: 3px double var(--line); margin: 2.8rem 0; }
+
+table { border-collapse: collapse; width: 100%; margin: 1.6rem 0; font-size: 0.95rem; }
+th, td { border: 1px solid var(--line); padding: 0.45rem 0.65rem; text-align: left; }
+th { font-family: var(--mono); font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--copper); background: var(--bg-raised); }
+
+/* ---- Signal (404) ---- */
+.signal { font-family: var(--mono); color: var(--amber); font-size: 0.85rem; letter-spacing: 0.18em; }
+
+/* ---- Typenschild (Footer) ---- */
+.nameplate {
+  margin-top: 4.5rem;
+  padding: 0.95rem 0 2.5rem;
+  border-top: 3px double var(--ink);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.5rem;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+
+.nameplate a { color: var(--copper); }
+.nameplate a:hover { color: var(--amber); }
+
+/* ---- Druck: Datenblatt ---- */
+@media print {
+  body { background: #fff; color: #000; background-image: none; }
+  .masthead-nav, .nameplate { display: none; }
+  a, a:visited, .log-entry a { color: #000; }
+  h2 { border-bottom: 1px solid #000; }
+}
