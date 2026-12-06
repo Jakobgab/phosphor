@@ -1,0 +1,12 @@
+name = "Phosphor"
+license = "MIT"
+licenselink = "https://github.com/Jakobgab/phosphor/blob/main/LICENSE"
+description = "Handgebautes Hugo-Theme in Phosphor-Aesthetik: Loetlack-Dunkel, Amber-Akzente, Monospace-Beschriftung, Serif-Fliesstext. Ohne JavaScript, ohne Webfonts."
+homepage = "https://jakobgab.github.io/"
+tags = ["blog", "minimal", "dark", "retro", "technical"]
+features = ["rss", "responsive", "print"]
+min_version = "0.128.0"
+
+[author]
+  name = "Jakob Gabriel"
+  homepage = "https://jakobgab.github.io/"
