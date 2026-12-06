@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="{{ site.Language.LanguageCode }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
+  <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}">
+  <link rel="stylesheet" href="{{ "css/main.css" | relURL }}">
+  {{ with .OutputFormats.Get "rss" }}
+  <link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="{{ .RelPermalink }}">
+  {{ end }}
+</head>
+<body>
+  <div class="sheet">
+    <header class="masthead">
+      <a class="masthead-title" href="{{ site.BaseURL }}">{{ site.Title }}</a>
+      <nav class="masthead-nav">
+        {{ range site.Menus.main }}
+        <a href="{{ .URL }}">{{ .Name }}</a>
+        {{ end }}
+      </nav>
+    </header>
+    <main>
+      {{ block "main" . }}{{ end }}
+    </main>
+    <footer class="nameplate">
+      <span>&copy; {{ now.Year }} {{ site.Params.author | default site.Title }}</span>
+      {{ with site.Params.footer_note }}<span>{{ . }}</span>{{ end }}
+      <span><a href="{{ "index.xml" | relURL }}">RSS</a></span>
+    </footer>
+  </div>
+</body>
+</html>
