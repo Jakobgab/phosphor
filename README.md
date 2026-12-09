@@ -42,9 +42,10 @@ theme = "phosphor"
 ## Content-Struktur
 
 - content/_index.md: Intro auf der Startseite
-- content/posts/*.md: Blog-Eintraege (Feld tags fuer [Klammer]-Tags)
+- content/posts/*.md: Blog-Eintraege (Feld tags fuer [Klammer]-Tags, verlinkt auf /tags/<tag>/)
 - content/projekte/*.md: Projekte als Geraete-Eintraege
 - content/about.md: Ueber-mich-Seite
+- Archetypes: hugo new posts/<slug>.md und hugo new projekte/<slug>.md liefern passende Frontmatter-Gerueste
 
 Frontmatter-Beispiel fuer ein Projekt:
 
@@ -56,6 +57,45 @@ status: AKTIV
 repo: https://github.com/Jakobgab/...
 ---
 ```
+
+Frontmatter-Zusaetze fuer mehrteilige Posts und Link-Previews:
+
+```yaml
+series: Raspintosh   # zeigt SERIE + Teil unter der Meta-Zeile
+part: 1              # optionale Teil-Nummer
+image: /img/raspintosh/cover.jpg   # og:image fuer Reddit/Foren-Preview
+```
+
+## Medien & Konventionen
+
+Bild mit Bildunterschrift (rohes HTML im Markdown):
+
+```html
+<figure>
+  <img src="/img/<projekt>/bild.jpg" alt="Beschreibung">
+  <figcaption>Text. Foto: <a href="...">Quelle</a></figcaption>
+</figure>
+```
+
+Warnhinweis (z.B. CRT-Hochspannung):
+
+```html
+<aside class="warn">
+  Vor dem Oeffnen die Anode entladen.
+</aside>
+```
+
+Video (selbst gehostet, bewusst kein YouTube-Embed):
+
+```html
+<video src="/img/<projekt>/clip.mp4" controls preload="metadata"></video>
+```
+
+Syntax-Highlighting (Chroma): bewusst 1-Bit monochrom, keine Token-Farben.
+
+Fussnoten: Goldmark-Fussnoten-Syntax (`Text[^1]` / `[^1]: ...`), Styling liegt im Theme.
+
+Bilder-Strategie: static/img/ ist simpel, aber ohne Bildverarbeitung (keine Thumbnails/srcset). Fuer Bildverarbeitung: Page Bundles (content/posts/<post>/index.md + Bilder daneben) und resources.Get + resize.
 
 ## Farbparadigma
 
@@ -70,5 +110,7 @@ repo: https://github.com/Jakobgab/...
 | Kupfer | #c98a5b |
 
 ## Status
+
+Rev B: Medien & Konventionen ergaenzt (figure/figcaption, video, warn-box, fussnoten, chroma-wrapper, og-meta, archetypes, pager, tag-links).
 
 Rev A: Grundgeruest. Wird laufend ausgebaut.

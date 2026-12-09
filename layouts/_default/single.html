@@ -3,10 +3,21 @@
   <h1>{{ .Title }}</h1>
   <p class="meta">
     {{ if not .Date.IsZero }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>{{ end }}
-    {{ with .Params.tags }}<span class="tags">{{ range . }}[{{ . }}] {{ end }}</span>{{ end }}
+    {{ with .Params.tags }}<span class="tags">{{ range . }}<a href="{{ printf "/tags/%s/" (. | urlize) }}">[{{ . }}]</a> {{ end }}</span>{{ end }}
+    {{ with .Params.series }}<span class="series">{{ . }}{{ with $.Params.part }} &middot; PART {{ . }}{{ end }}</span>{{ end }}
     {{ with .Params.status }}<span class="status">STATUS: {{ . }}</span>{{ end }}
     {{ with .Params.repo }}<span class="repo"><a href="{{ . }}">REPO</a></span>{{ end }}
   </p>
   {{ .Content }}
 </article>
+{{ if and (eq .Type "posts") (or .PrevInSection .NextInSection) }}
+<nav class="pager">
+  {{ with .PrevInSection }}
+  <span class="pager-prev"><span class="pager-label">&#8592; NEUER</span><a href="{{ .RelPermalink }}">{{ .Title }}</a></span>
+  {{ else }}<span class="pager-prev"></span>{{ end }}
+  {{ with .NextInSection }}
+  <span class="pager-next"><span class="pager-label">AELTER &#8594;</span><a href="{{ .RelPermalink }}">{{ .Title }}</a></span>
+  {{ else }}<span class="pager-next"></span>{{ end }}
+</nav>
+{{ end }}
 {{ end }}
